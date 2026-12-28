@@ -926,6 +926,8 @@ static void setup_core_runtime(void) {
     s_current_owner = 3u;
     s_current_name = "SDCACHE.LMD";
     s_core_api.owner_slot = 3u;
+    s_core_api.magic = S5M2_CORE_API_MAGIC;
+    s_core_api.api_ver = S5M2_CORE_API_VER;
 }
 
 int main(void) {
@@ -1098,6 +1100,7 @@ class SdCacheTests(unittest.TestCase):
                     "-Wno-int-conversion",
                     "-Wno-unused-function",
                     "-Wno-attributes",
+                    "-falign-functions=16",
                     "-I",
                     str(ROOT / "mods/plugins/sd_cache"),
                     "-I",

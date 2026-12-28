@@ -320,7 +320,7 @@ class KvHostTests(unittest.TestCase):
             exe = td_p / "test_kv"
             src.write_text(KV_HOST_HARNESS, encoding="utf-8")
             subprocess.run(
-                [cc, "-Wall", "-Wextra", "-Werror", "-I", str(ROOT / "mods/sd_loader"),
+                [cc, "-Wall", "-Wextra", "-Werror", "-D_GNU_SOURCE", "-I", str(ROOT / "mods/sd_loader"),
                  str(src), "-o", str(exe)],
                 check=True,
             )
@@ -338,7 +338,7 @@ class HeapHostTests(unittest.TestCase):
             exe = td_p / "test_heap"
             src.write_text(HEAP_HOST_HARNESS, encoding="utf-8")
             subprocess.run(
-                [cc, "-Wall", "-Wextra", "-Werror", "-I", str(ROOT / "mods/sd_loader"),
+                [cc, "-Wall", "-Wextra", "-Werror", "-D_GNU_SOURCE", "-I", str(ROOT / "mods/sd_loader"),
                  str(src), "-o", str(exe)],
                 check=True,
             )
