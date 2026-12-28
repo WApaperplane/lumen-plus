@@ -348,6 +348,7 @@ class HeapHostTests(unittest.TestCase):
 
 ARENA_HOST_HARNESS = r"""
 #include <assert.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include "s5m2_code_arena.h"
@@ -524,9 +525,9 @@ static void wr_u32(u8 *p, u32 v) {
     p[2] = (u8)((v >> 16) & 0xFFu); p[3] = (u8)((v >> 24) & 0xFFu);
 }
 
-static void dummy_h1(void) {}
-static void dummy_h2(void) {}
-static void dummy_h3(void) {}
+static void __attribute__((aligned(4))) dummy_h1(void) {}
+static void __attribute__((aligned(4))) dummy_h2(void) {}
+static void __attribute__((aligned(4))) dummy_h3(void) {}
 
 int main(void)
 {
@@ -939,6 +940,7 @@ int main(void)
 
 SERVICE_AND_CAVE07_HOST_HARNESS = r"""
 #include <assert.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include "core_api.h"

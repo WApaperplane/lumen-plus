@@ -57,10 +57,11 @@
 #define S5M2_OWNER_CORE      0xFEu
 
 #define S5M2_CORE_API_MAGIC 0x43415049u /* "CAPI" */
-#define S5M2_CORE_API_VER   11u
+#define S5M2_CORE_API_VER   12u
 #define S5M2_CORE_MAX_PLUGINS 16u
 #define S5M2_CORE_MAX_GSETS   64u
 #define S5M2_CORE_MAX_SERVICES 16u
+#define S5M2_CORE_MAX_SLABS   8u
 
 #define S5M2_OSD_MAX_PAGES    8u
 #define S5M2_OSD_MAX_HUDS     8u
@@ -279,6 +280,8 @@ struct s5m2_core_ledger {
     u32 ui_keys_intercepted;
     u32 ui_fn_triggers;
     u32 ui_diag_active;
+    u32 pwroff_deinit_errs;
+    u32 unload_deferred;
 };
 
 struct s5m2_osd_item_view {
@@ -312,6 +315,7 @@ struct s5m2_osd_hud_desc {
 };
 
 typedef void (*s5m2_deinit_fn)(u32 reason);
+typedef int  (*s5m2_deinit_ex_fn)(u32 reason);
 
 struct s5m2_osd_placement; /* opaque, retired v10 ABI */
 
@@ -394,6 +398,14 @@ struct s5m2_core_api {
      * this owner together. Descriptors are copied, referenced data must stay
      * immutable and resident until unload. (NULL, 0) restores Extensions. */
     int   (*osd_mount)(const struct s5m2_osd_mount *items, u32 count);
+
+    /* ABI v12: On-demand dedicated SMU wholesale slab (e.g. 64/128 MiB burst
+     * photo write-back cache).  Caller passes its saved owner_slot (from
+     * api->owner_slot during mod_main) so async/menu allocations are always
+     * attributed accurately and cross-plugin frees are rejected. */
+    int   (*smu_slab_alloc)(u32 owner_slot, u64 size, u64 *out_va, u64 *out_id);
+    int   (*smu_slab_free)(u32 owner_slot, u64 smu_id);
+    int   (*register_deinit_ex)(s5m2_deinit_ex_fn fn);
 };
 
 typedef int (*s5m2_plugin_entry_fn)(const struct s5m2_core_api *api);

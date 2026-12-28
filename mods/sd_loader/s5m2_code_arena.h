@@ -69,6 +69,8 @@ struct core_deinit_entry {
     u64 fn_va;
     u32 owner_slot;
     u32 active;
+    u32 has_rc;
+    int last_rc;
 };
 
 struct core_gset_entry {
@@ -90,6 +92,14 @@ struct core_gset_entry {
 struct core_service_entry {
     char name[16];
     u64 ptr_va;
+    u32 owner_slot;
+    u32 active;
+};
+
+struct core_smu_slab_entry {
+    u64 smu_id;
+    u64 va;
+    u64 size;
     u32 owner_slot;
     u32 active;
 };
@@ -117,6 +127,9 @@ struct s5m2_core_rt {
     struct s5m2_code_arena arena;
     struct core_rb_entry rb[S5M2_ARENA_RB_MAX];
     u8 backup_pool[S5M2_ARENA_BACKUP_CAP];
+    struct core_smu_slab_entry slabs[S5M2_CORE_MAX_SLABS];
+    u32 pwroff_deinit_errs;
+    u32 unload_deferred;
 };
 
 static inline u64 arena_align_up(u64 v, u64 a)

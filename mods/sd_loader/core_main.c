@@ -53,18 +53,28 @@ _Static_assert(sizeof(struct s5m2_hook_state) <= S5M2_HOOK_STATE_SIZE,
                "s5m2_hook_state exceeds 64 KiB budget");
 
 static const struct lmod_api *s_host_api = 0;
+#ifdef S5M2_CORE_HOST_TEST
+static struct s5m2_core_ledger *s_ledger = 0;
+static struct s5m2_heap_state *s_heap = 0;
+static struct s5m2_core_rt *s_rt = 0;
+static struct s5m2_hook_state *s_hook = 0;
+static struct s5m2_ui_state *s_ui = 0;
+#else
 static struct s5m2_core_ledger *s_ledger = (struct s5m2_core_ledger *)S5M2_LEDGER_VA;
 static struct s5m2_heap_state *s_heap = (struct s5m2_heap_state *)S5M2_HEAP_META_VA;
 static struct s5m2_core_rt *s_rt = (struct s5m2_core_rt *)S5M2_CORE_RT_VA;
 static struct s5m2_hook_state *s_hook = (struct s5m2_hook_state *)S5M2_HOOK_STATE_VA;
 static struct s5m2_ui_state *s_ui = (struct s5m2_ui_state *)S5M2_UI_STATE_VA;
+#endif
 static struct s5m2_kv_store s_kv;
 static u32 s_current_owner = 0u;
 static const char *s_current_name = "";
 static char s_list_names[S5M2_CORE_MAX_PLUGINS][16];
 static u8 s_list_enabled[S5M2_CORE_MAX_PLUGINS];
 static u32 s_list_file_len = 0u;
+#ifndef S5M2_CORE_HOST_TEST
 static u32 s_legacy_slot_used[4];
+#endif
 
 static const u64 k_plugin_slot_va[CORE_TOTAL_SLOTS] = {
     LMOD_BASE06 + 0x1690B0ULL,
@@ -119,6 +129,9 @@ static void core_log_append(const char *msg)
 
 static void core_clean_dcache(const void *va, u32 len)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    (void)va; (void)len;
+#else
     u64 p = ((u64)va) & ~63ULL;
     u64 end = (((u64)va) + (u64)len + 63ULL) & ~63ULL;
     while (p < end) {
@@ -126,12 +139,17 @@ static void core_clean_dcache(const void *va, u32 len)
         p += 64ULL;
     }
     __asm__ volatile("dsb sy" ::: "memory");
+#endif
 }
 
 static void core_flush_icache(const void *va, u32 len)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    (void)va; (void)len;
+#else
     core_clean_dcache(va, len);
     __asm__ volatile("ic ialluis\n dsb ish\n isb" ::: "memory");
+#endif
 }
 
 static int core_overlaps(u64 va, u32 len, u64 lo, u64 hi)
@@ -141,6 +159,9 @@ static int core_overlaps(u64 va, u32 len, u64 lo, u64 hi)
 
 static int core_guarded_target(u64 va, u32 len)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    return host_core_guarded_target(va, len);
+#else
     if (len == 0u || va < 0x100000000ULL || va > 0x200000000ULL - (u64)len)
         return 0;
     /* Persistent settings RAM copy (docs/128) */
@@ -175,6 +196,7 @@ static int core_guarded_target(u64 va, u32 len)
         s5m2_cave_overlaps_active(&s_hook->caves, va, len))
         return 0;
     return 1;
+#endif
 }
 
 static int core_patch_internal(u64 va, const void *expect, const void *newb, u32 len, u8 is_zero_fill)
@@ -382,55 +404,95 @@ typedef void (*fn_os_spin_unlock_t)(u32 lock_id, u32 token);
 
 static int smu_cb_is_ready(void)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    return host_smu_is_ready();
+#else
     return (*(const volatile u32 *)SMU_READY_FLAG_VA) != 0u;
+#endif
 }
 
 static u64 smu_cb_alloc(u32 size, u32 attr, u32 loc)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    return host_smu_alloc(size, attr, loc);
+#else
     return ((fn_smu_alloc_t)FN_SMU_ALLOC)(size, attr, loc);
+#endif
 }
 
 static i64 smu_cb_release(u64 smu_id)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    return host_smu_release(smu_id);
+#else
     return ((fn_smu_release_t)FN_SMU_RELEASE)(smu_id);
+#endif
 }
 
 static u32 smu_cb_is_valid(u64 smu_id)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    return host_smu_is_valid(smu_id);
+#else
     return ((fn_smu_is_valid_t)FN_SMU_IS_VALID)(smu_id);
+#endif
 }
 
 static u64 smu_cb_get_pa(u64 smu_id)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    return host_smu_get_pa(smu_id);
+#else
     return ((fn_smu_u64_t)FN_SMU_GET_ADDR)(smu_id);
+#endif
 }
 
 static u64 smu_cb_get_size(u64 smu_id)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    return host_smu_get_size(smu_id);
+#else
     return ((fn_smu_u64_t)FN_SMU_GET_SIZE)(smu_id);
+#endif
 }
 
 static u64 smu_cb_pa_to_cached_va(u64 pa, u32 warn)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    return host_smu_pa_to_cached_va(pa, warn);
+#else
     return ((fn_pa_to_cached_t)FN_PA_TO_CACHED)(pa, warn);
+#endif
 }
 
 static int smu_cb_validate_va_pa(u64 va, u64 pa, u64 size)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    return host_smu_validate_va_pa(va, pa, size);
+#else
     return pa >= 0x42D0E0000ULL &&
            size <= 0x600000000ULL &&
            pa + size <= 0x600000000ULL &&
            va == pa - 0x300000000ULL;
+#endif
 }
 
 static u32 smu_cb_lock(void)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    return host_smu_lock();
+#else
     return ((fn_os_spin_lock_t)FN_OS_SPIN_LOCK)(SMU_LOCK_ID);
+#endif
 }
 
 static void smu_cb_unlock(u32 token)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    host_smu_unlock(token);
+#else
     ((fn_os_spin_unlock_t)FN_OS_SPIN_UNLOCK)(SMU_LOCK_ID, token);
+#endif
 }
 
 static const struct s5m2_heap_ops k_smu_heap_ops = {
@@ -467,6 +529,119 @@ static int api_heap_get_stats(struct s5m2_heap_stats *out)
     return s5m2_heap_get_stats(s_heap, &k_smu_heap_ops, out);
 }
 
+static int api_smu_slab_alloc(u32 owner_slot, u64 size, u64 *out_va, u64 *out_id)
+{
+    u32 i, slot = S5M2_CORE_MAX_SLABS, tok;
+    u64 id, pa, va, real_sz;
+    if (owner_slot >= S5M2_CORE_MAX_PLUGINS || !out_va || !out_id ||
+        size < 4096ULL || size > (256ULL * 1024ULL * 1024ULL))
+        return -1;
+    *out_va = 0ULL;
+    *out_id = 0ULL;
+    if (!s_rt || s_rt->magic != S5M2_CORE_RT_MAGIC || !smu_cb_is_ready())
+        return -2;
+    tok = smu_cb_lock();
+    for (i = 0u; i < S5M2_CORE_MAX_SLABS; i++) {
+        if (!s_rt->slabs[i].active) {
+            slot = i;
+            break;
+        }
+    }
+    smu_cb_unlock(tok);
+    if (slot >= S5M2_CORE_MAX_SLABS)
+        return -3;
+    id = smu_cb_alloc((u32)size, S5M2_SMU_ATR_NORMAL, S5M2_SMU_LOC_FORWARD);
+    if (!id || !smu_cb_is_valid(id))
+        return -4;
+    pa = smu_cb_get_pa(id);
+    real_sz = smu_cb_get_size(id);
+    va = smu_cb_pa_to_cached_va(pa, 0u);
+    if (real_sz < size || !smu_cb_validate_va_pa(va, pa, size)) {
+        (void)smu_cb_release(id);
+        return -5;
+    }
+    tok = smu_cb_lock();
+    if (s_rt->slabs[slot].active) {
+        slot = S5M2_CORE_MAX_SLABS;
+        for (i = 0u; i < S5M2_CORE_MAX_SLABS; i++) {
+            if (!s_rt->slabs[i].active) {
+                slot = i;
+                break;
+            }
+        }
+    }
+    if (slot >= S5M2_CORE_MAX_SLABS) {
+        smu_cb_unlock(tok);
+        (void)smu_cb_release(id);
+        return -3;
+    }
+    s_rt->slabs[slot].smu_id = id;
+    s_rt->slabs[slot].va = va;
+    s_rt->slabs[slot].size = size;
+    s_rt->slabs[slot].owner_slot = owner_slot;
+    s_rt->slabs[slot].active = 1u;
+    smu_cb_unlock(tok);
+    *out_va = va;
+    *out_id = id;
+    return 0;
+}
+
+static int api_smu_slab_free(u32 owner_slot, u64 smu_id)
+{
+    u32 i, tok;
+    int found = 0, wrong_owner = 0;
+    if (owner_slot >= S5M2_CORE_MAX_PLUGINS || !smu_id ||
+        !s_rt || s_rt->magic != S5M2_CORE_RT_MAGIC)
+        return -1;
+    tok = smu_cb_lock();
+    for (i = 0u; i < S5M2_CORE_MAX_SLABS; i++) {
+        if (s_rt->slabs[i].active && s_rt->slabs[i].smu_id == smu_id) {
+            if (s_rt->slabs[i].owner_slot != owner_slot) {
+                wrong_owner = 1;
+                break;
+            }
+            s_rt->slabs[i].active = 0u;
+            s_rt->slabs[i].smu_id = 0ULL;
+            s_rt->slabs[i].va = 0ULL;
+            s_rt->slabs[i].size = 0ULL;
+            found = 1;
+            break;
+        }
+    }
+    smu_cb_unlock(tok);
+    if (wrong_owner)
+        return -3;
+    if (!found)
+        return -2;
+    if (!smu_cb_is_valid(smu_id))
+        return -4;
+    return (smu_cb_release(smu_id) == 0) ? 0 : -5;
+}
+
+static u32 core_release_owner_slabs(u32 owner, int all)
+{
+    u64 ids[S5M2_CORE_MAX_SLABS];
+    u32 i, n = 0u, freed = 0u, tok;
+    if (!s_rt || s_rt->magic != S5M2_CORE_RT_MAGIC)
+        return 0u;
+    tok = smu_cb_lock();
+    for (i = 0u; i < S5M2_CORE_MAX_SLABS; i++) {
+        if (s_rt->slabs[i].active && (all || s_rt->slabs[i].owner_slot == owner)) {
+            ids[n++] = s_rt->slabs[i].smu_id;
+            s_rt->slabs[i].active = 0u;
+            s_rt->slabs[i].smu_id = 0ULL;
+            s_rt->slabs[i].va = 0ULL;
+            s_rt->slabs[i].size = 0ULL;
+        }
+    }
+    smu_cb_unlock(tok);
+    for (i = 0u; i < n; i++) {
+        if (ids[i] && smu_cb_is_valid(ids[i]) && smu_cb_release(ids[i]) == 0)
+            freed++;
+    }
+    return freed;
+}
+
 static int api_register_deinit(s5m2_deinit_fn fn)
 {
     if (!s_rt || s_rt->magic != S5M2_CORE_RT_MAGIC || !fn || s_current_owner >= S5M2_CORE_MAX_PLUGINS)
@@ -474,17 +649,40 @@ static int api_register_deinit(s5m2_deinit_fn fn)
     s_rt->deinit[s_current_owner].fn_va = (u64)fn;
     s_rt->deinit[s_current_owner].owner_slot = s_current_owner;
     s_rt->deinit[s_current_owner].active = 1u;
+    s_rt->deinit[s_current_owner].has_rc = 0u;
+    s_rt->deinit[s_current_owner].last_rc = 0;
     return 0;
 }
 
+static int api_register_deinit_ex(s5m2_deinit_ex_fn fn)
+{
+    if (!s_rt || s_rt->magic != S5M2_CORE_RT_MAGIC || !fn || s_current_owner >= S5M2_CORE_MAX_PLUGINS)
+        return -1;
+    s_rt->deinit[s_current_owner].fn_va = (u64)fn;
+    s_rt->deinit[s_current_owner].owner_slot = s_current_owner;
+    s_rt->deinit[s_current_owner].active = 1u;
+    s_rt->deinit[s_current_owner].has_rc = 1u;
+    s_rt->deinit[s_current_owner].last_rc = 0;
+    return 0;
+}
+
+#ifdef S5M2_CORE_HOST_TEST
+static struct s5m2_hook_ops k_hook_ops = {
+#else
 static const struct s5m2_hook_ops k_hook_ops = {
+#endif
     .lock = smu_cb_lock,
     .unlock = smu_cb_unlock,
     .guarded_target = core_guarded_target,
     .flush_icache = core_flush_icache,
     .clean_dcache = core_clean_dcache,
+#ifdef S5M2_CORE_HOST_TEST
+    .tramp_pool_va = 0ULL,
+    .tramp_pool_size = S5M2_HOOK_TRAMP_SIZE,
+#else
     .tramp_pool_va = S5M2_HOOK_TRAMP_VA,
     .tramp_pool_size = S5M2_HOOK_TRAMP_SIZE,
+#endif
     .reserved = 0u,
 };
 
@@ -562,12 +760,20 @@ static int api_cave_free(u64 cave_va)
 
 static int api_get_component_range(u32 comp_id, u64 *out_base, u32 *out_size)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    return host_get_component_range(comp_id, out_base, out_size);
+#else
     return s5m2_get_component_range(comp_id, out_base, out_size, 0, 0u);
+#endif
 }
 
 static int api_verify_fingerprints(u32 comp_id, const struct s5m2_insn_fp *fps, u32 count)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    return host_verify_fingerprints(s_hook, comp_id, fps, count);
+#else
     return s5m2_verify_fingerprints(s_hook, comp_id, fps, count, 0, 0u);
+#endif
 }
 
 static void core_sync_gset_ledger(void)
@@ -1265,7 +1471,9 @@ static int api_osd_register_hud(const struct s5m2_osd_hud_desc *desc)
         return -3;
     s_ui->huds[slot].owner_slot = s_current_owner;
     core_copy(&s_ui->huds[slot].desc, desc, (u32)sizeof(*desc));
+#ifndef S5M2_CORE_HOST_TEST
     __asm__ volatile("dmb ishst" ::: "memory");
+#endif
     s_ui->huds[slot].active = 1u;
     core_ui_recount_locked();
     return 0;
@@ -1280,7 +1488,9 @@ static void api_osd_report_error(const u16 *title_u16, u64 va, u32 expect_val, u
     s_ui->diag_expect = expect_val;
     s_ui->diag_actual = actual_val;
     s_ui->diag_rc = rc;
+#ifndef S5M2_CORE_HOST_TEST
     __asm__ volatile("dmb ishst" ::: "memory");
+#endif
     s_ui->diag_active = 1u;
     core_sync_ui_ledger();
 }
@@ -1460,6 +1670,9 @@ static struct s5m2_core_api s_core_api = {
     .osd_set_open = api_osd_set_open,
     .osd_place_rows = api_osd_legacy,
     .osd_mount = api_osd_mount,
+    .smu_slab_alloc = api_smu_slab_alloc,
+    .smu_slab_free = api_smu_slab_free,
+    .register_deinit_ex = api_register_deinit_ex,
 };
 
 /* ---- P0.1: Warm Power-Off / Sleep Self-Cleanup (Zero SD I/O) ---- */
@@ -1469,23 +1682,37 @@ static u32 enc_branch(u64 from_va, u64 to_va)
     return 0x14000000u | ((u32)(delta >> 2) & 0x03FFFFFFu);
 }
 
-static void core_unload_owner(u32 owner, u32 reason)
+static int core_unload_owner(u32 owner, u32 reason)
 {
+    if (owner < S5M2_CORE_MAX_PLUGINS && s_rt && s_rt->magic == S5M2_CORE_RT_MAGIC) {
+        if (s_rt->deinit[owner].active && s_rt->deinit[owner].fn_va != 0ULL) {
+            u64 fn_va = s_rt->deinit[owner].fn_va;
+            if (s_rt->deinit[owner].has_rc) {
+                int rc = ((s5m2_deinit_ex_fn)fn_va)(reason);
+                s_rt->deinit[owner].last_rc = rc;
+                if (rc != 0) {
+                    s_rt->unload_deferred++;
+                    if (s_ledger && s_ledger->magic == S5M2_LEDGER_MAGIC)
+                        s_ledger->unload_deferred = s_rt->unload_deferred;
+                    core_log_append("unload deferred");
+                    return rc;
+                }
+            } else {
+                ((s5m2_deinit_fn)fn_va)(reason);
+            }
+            s_rt->deinit[owner].active = 0u;
+            s_rt->deinit[owner].fn_va = 0ULL;
+            s_rt->deinit[owner].has_rc = 0u;
+        } else {
+            s_rt->deinit[owner].active = 0u;
+            s_rt->deinit[owner].fn_va = 0ULL;
+            s_rt->deinit[owner].has_rc = 0u;
+        }
+    }
     core_ui_unregister_owner(owner);
     core_service_unregister_owner(owner);
     if (reason == S5M2_DEINIT_UNLOAD)
         (void)core_revert_guarded_settings(owner);
-    if (owner < S5M2_CORE_MAX_PLUGINS && s_rt && s_rt->magic == S5M2_CORE_RT_MAGIC) {
-        if (s_rt->deinit[owner].active && s_rt->deinit[owner].fn_va != 0ULL) {
-            u64 fn_va = s_rt->deinit[owner].fn_va;
-            s_rt->deinit[owner].active = 0u;
-            s_rt->deinit[owner].fn_va = 0ULL;
-            ((s5m2_deinit_fn)fn_va)(reason);
-        } else {
-            s_rt->deinit[owner].active = 0u;
-            s_rt->deinit[owner].fn_va = 0ULL;
-        }
-    }
     if (s_hook && s_hook->magic == S5M2_HOOK_MAGIC)
         (void)s5m2_hook_remove_owner(s_hook, &k_hook_ops, owner);
     (void)api_rollback_owner(owner);
@@ -1493,10 +1720,12 @@ static void core_unload_owner(u32 owner, u32 reason)
         (void)s5m2_cave_free_owner(&s_hook->caves, &k_hook_ops, (u16)owner);
     (void)s5m2_heap_free_owner(s_heap, &k_smu_heap_ops, owner);
     (void)s5m2_heap_release_if_empty(s_heap, &k_smu_heap_ops);
+    (void)core_release_owner_slabs(owner, 0);
     if (s_rt && s_rt->magic == S5M2_CORE_RT_MAGIC)
         (void)s5m2_arena_free_owner(&s_rt->arena, owner);
     core_sync_hook_ledger();
     core_sync_gset_ledger();
+    return 0;
 }
 
 void core_on_preflush_c(void);
@@ -1506,12 +1735,18 @@ void core_on_poweroff_asm(void);
 
 static void core_remove_tramp_hook(u64 hook_va, u64 tramp_va, u32 orig_insn)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    (void)hook_va; (void)tramp_va; (void)orig_insn;
+    host_tramp_removed++;
+#else
     *(volatile u32 *)hook_va = orig_insn;
     core_flush_icache((const void *)hook_va, 4u);
     core_zero((void *)tramp_va, 16u);
     core_flush_icache((const void *)tramp_va, 16u);
+#endif
 }
 
+#ifndef S5M2_CORE_HOST_TEST
 __asm__(
     ".section .text,\"ax\",%progbits\n"
     ".globl core_on_preflush_asm\n"
@@ -1580,6 +1815,7 @@ __asm__(
     "    br   x16\n"
     ".size core_on_poweroff_asm, . - core_on_poweroff_asm\n"
     ".text\n");
+#endif
 
 void core_on_preflush_c(void)
 {
@@ -1593,7 +1829,9 @@ void core_on_preflush_c(void)
 
     /* Revert all registered guarded settings + dense My Menu slot in eep_ow & live RAM before NAND flush */
     (void)core_revert_guarded_settings(0xFFFFFFFFu);
+#ifndef S5M2_CORE_HOST_TEST
     core_ui_mymenu_revert_stock();
+#endif
     if (s_ui && s_ui->magic == S5M2_UI_MAGIC)
         ui_set_layer_vote(s_ui, 0u);
 
@@ -1601,9 +1839,21 @@ void core_on_preflush_c(void)
     i = S5M2_CORE_MAX_PLUGINS;
     while (i > 0u) {
         i--;
-        if (s_rt->deinit[i].active != 0u && s_rt->deinit[i].fn_va != 0ULL)
-            ((s5m2_deinit_fn)s_rt->deinit[i].fn_va)(S5M2_DEINIT_PRE_FLUSH);
+        if (s_rt->deinit[i].active != 0u && s_rt->deinit[i].fn_va != 0ULL) {
+            if (s_rt->deinit[i].has_rc) {
+                int rc = ((s5m2_deinit_ex_fn)s_rt->deinit[i].fn_va)(S5M2_DEINIT_PRE_FLUSH);
+                s_rt->deinit[i].last_rc = rc;
+                if (rc != 0) {
+                    s_rt->pwroff_deinit_errs++;
+                    core_log_append("preflush err");
+                }
+            } else {
+                ((s5m2_deinit_fn)s_rt->deinit[i].fn_va)(S5M2_DEINIT_PRE_FLUSH);
+            }
+        }
     }
+    if (s_ledger && s_ledger->magic == S5M2_LEDGER_MAGIC)
+        s_ledger->pwroff_deinit_errs = s_rt->pwroff_deinit_errs;
 
     core_remove_tramp_hook(PWROFF_PRE_HOOK_VA, PWROFF_PRE_TRAMP_VA, PWROFF_PRE_ORIG_INSN);
 }
@@ -1611,7 +1861,11 @@ void core_on_preflush_c(void)
 void core_on_poweroff_c(u32 mode)
 {
     u32 i, deinit_ran = 0u, hooks_removed = 0u, rolled = 0u, heap_freed = 0u;
+#ifdef S5M2_CORE_HOST_TEST
+    volatile u32 *stage1 = host_stage1_state;
+#else
     volatile u32 *stage1 = (volatile u32 *)LMOD_STATE_VA;
+#endif
 
     if (!s_rt || s_rt->magic != S5M2_CORE_RT_MAGIC || s_rt->pwroff_in_progress >= 2u)
         return;
@@ -1619,17 +1873,30 @@ void core_on_poweroff_c(u32 mode)
 
     /* Defensive fallback in case shutdown bypassed PowerOff_FlushAndShutdown */
     (void)core_revert_guarded_settings(0xFFFFFFFFu);
+#ifndef S5M2_CORE_HOST_TEST
     core_ui_mymenu_revert_stock();
+#endif
 
-    /* 1. Reverse-order plugin deinit(DEINIT_POWER_OFF) -- zero SD I/O */
+    /* 1. Reverse-order plugin deinit(DEINIT_POWER_OFF) -- terminal cleanup, zero SD I/O */
     i = S5M2_CORE_MAX_PLUGINS;
     while (i > 0u) {
         i--;
         if (s_rt->deinit[i].active != 0u && s_rt->deinit[i].fn_va != 0ULL) {
             u64 fn_va = s_rt->deinit[i].fn_va;
+            u32 has_rc = s_rt->deinit[i].has_rc;
             s_rt->deinit[i].active = 0u;
             s_rt->deinit[i].fn_va = 0ULL;
-            ((s5m2_deinit_fn)fn_va)(S5M2_DEINIT_POWER_OFF);
+            s_rt->deinit[i].has_rc = 0u;
+            if (has_rc) {
+                int rc = ((s5m2_deinit_ex_fn)fn_va)(S5M2_DEINIT_POWER_OFF);
+                s_rt->deinit[i].last_rc = rc;
+                if (rc != 0) {
+                    s_rt->pwroff_deinit_errs++;
+                    core_log_append("poweroff deinit err");
+                }
+            } else {
+                ((s5m2_deinit_fn)fn_va)(S5M2_DEINIT_POWER_OFF);
+            }
             deinit_ran++;
         }
     }
@@ -1653,9 +1920,11 @@ void core_on_poweroff_c(u32 mode)
     /* 1b. Remove all dynamic chained hooks & wipe Stage-2 trampolines BEFORE rb[] rollback */
     if (s_hook && s_hook->magic == S5M2_HOOK_MAGIC) {
         hooks_removed = s5m2_hook_remove_all(s_hook, &k_hook_ops);
-        core_zero((void *)S5M2_HOOK_TRAMP_VA, S5M2_HOOK_MAX_SITES * S5M2_HOOK_TRAMP_STRIDE);
-        core_flush_icache((const void *)S5M2_HOOK_TRAMP_VA,
-                          S5M2_HOOK_MAX_SITES * S5M2_HOOK_TRAMP_STRIDE);
+        if (k_hook_ops.tramp_pool_va != 0ULL) {
+            core_zero((void *)k_hook_ops.tramp_pool_va, S5M2_HOOK_MAX_SITES * S5M2_HOOK_TRAMP_STRIDE);
+            core_flush_icache((const void *)k_hook_ops.tramp_pool_va,
+                              S5M2_HOOK_MAX_SITES * S5M2_HOOK_TRAMP_STRIDE);
+        }
     }
 
     /* 2. Reverse-order full rollback of every active firmware patch */
@@ -1683,10 +1952,11 @@ void core_on_poweroff_c(u32 mode)
         core_clean_dcache(s_hook, (u32)sizeof(*s_hook));
     }
 
-    /* 3. Reclaim all managed DRAM heap allocations & release 16 MiB SMU slab */
+    /* 3. Reclaim all managed DRAM heap allocations & release SMU slabs */
     for (i = 0u; i < S5M2_CORE_MAX_PLUGINS; i++)
         heap_freed += s5m2_heap_free_owner(s_heap, &k_smu_heap_ops, i);
     (void)s5m2_heap_release_if_empty(s_heap, &k_smu_heap_ops);
+    heap_freed += core_release_owner_slabs(0u, 1);
     s_heap->magic = 0u;
 
     /* 4. Unhook PowerOff_FlushAndShutdown & SysPowerOffFinal and wipe both 16 B caves */
@@ -1716,6 +1986,8 @@ void core_on_poweroff_c(u32 mode)
         s_ledger->pwroff_deinit_ran = s_rt->pwroff_deinit_ran;
         s_ledger->pwroff_rolled_patches = s_rt->pwroff_rolled_patches;
         s_ledger->pwroff_heap_freed = s_rt->pwroff_heap_freed;
+        s_ledger->pwroff_deinit_errs = s_rt->pwroff_deinit_errs;
+        s_ledger->unload_deferred = s_rt->unload_deferred;
         s_ledger->arena_used_bytes = 0u;
         s_ledger->arena_active_blocks = 0u;
         s_ledger->hook_active_sites = 0u;
@@ -1746,16 +2018,20 @@ void core_on_poweroff_c(u32 mode)
     s_rt->magic = 0u;
 
     /* 6. Clear Stage-1 done + consecutive_fail so next boot reloads cleanly */
-    if (stage1[0] == STAGE1_MAGIC_LMOD) {
+    if (stage1 && stage1[0] == STAGE1_MAGIC_LMOD) {
         stage1[0x08u / 4u] = 0u;   /* st->done */
         stage1[0x120u / 4u] = 0u;  /* st->consecutive_fail */
+#ifndef S5M2_CORE_HOST_TEST
         core_clean_dcache((const void *)LMOD_STATE_VA, 0x140u);
+#endif
     }
 
     core_clean_dcache(s_heap, (u32)sizeof(*s_heap));
     core_clean_dcache(s_rt, (u32)sizeof(*s_rt));
     core_clean_dcache(s_ledger, (u32)sizeof(*s_ledger));
+#ifndef S5M2_CORE_HOST_TEST
     __asm__ volatile("dsb sy\n ic ialluis\n dsb ish\n isb" ::: "memory");
+#endif
 }
 
 static int core_install_tramp_hook(u64 hook_va, u64 tramp_va, u32 orig_insn, u64 handler_va)
@@ -1790,11 +2066,15 @@ static int core_install_tramp_hook(u64 hook_va, u64 tramp_va, u32 orig_insn, u64
 
 static void core_install_poweroff_hook(void)
 {
+#ifdef S5M2_CORE_HOST_TEST
+    s_rt->pwroff_hook_installed = 1u;
+#else
     if (core_install_tramp_hook(PWROFF_HOOK_VA, PWROFF_TRAMP_VA,
                                 PWROFF_ORIG_INSN, (u64)(void *)core_on_poweroff_asm))
         s_rt->pwroff_hook_installed = 1u;
     (void)core_install_tramp_hook(PWROFF_PRE_HOOK_VA, PWROFF_PRE_TRAMP_VA,
                                   PWROFF_PRE_ORIG_INSN, (u64)(void *)core_on_preflush_asm);
+#endif
 }
 
 /* ---- LIST.TXT & manifest helpers ---- */
@@ -2008,6 +2288,7 @@ struct prev_plugin_rec {
     u8 pad[3];
 };
 
+#ifndef S5M2_CORE_HOST_TEST
 int mod_main(const struct lmod_api *host_api)
 {
     u8 *io = (u8 *)S5M2_CORE_IO_VA;
@@ -2069,6 +2350,8 @@ int mod_main(const struct lmod_api *host_api)
     s_ledger->pwroff_deinit_ran = s_rt->pwroff_deinit_ran;
     s_ledger->pwroff_rolled_patches = s_rt->pwroff_rolled_patches;
     s_ledger->pwroff_heap_freed = s_rt->pwroff_heap_freed;
+    s_ledger->pwroff_deinit_errs = s_rt->pwroff_deinit_errs;
+    s_ledger->unload_deferred = s_rt->unload_deferred;
     s_ledger->gset_restored = s_rt->gset_restored;
     s_ledger->gset_synced = s_rt->gset_synced;
     s_ledger->gset_reverted = s_rt->gset_reverted;
@@ -2118,7 +2401,18 @@ int mod_main(const struct lmod_api *host_api)
         if (ui_is_protected_mod_name(s_list_names[i]))
             rec->reserved[0] |= S5M2_PLG_REC_CORE;
         if (!s_list_enabled[i]) {
-            core_unload_owner(i, S5M2_DEINIT_UNLOAD);
+            if (core_unload_owner(i, S5M2_DEINIT_UNLOAD) != 0 &&
+                i < prev_count && prev_recs[i].status == S5M2_PLG_OK &&
+                kv_streq(prev_recs[i].name, s_list_names[i])) {
+                rec->load_va = prev_recs[i].load_va;
+                rec->code_size = prev_recs[i].code_size;
+                rec->crc32 = prev_recs[i].crc32;
+                rec->status = S5M2_PLG_OK;
+                rec->patches_applied = prev_recs[i].patches_applied;
+                rec->reserved[0] = (u8)(prev_recs[i].rec_flags | S5M2_PLG_REC_DESIRED_OFF);
+                s_ledger->loaded_count++;
+                continue;
+            }
             rec->status = S5M2_PLG_DISABLED;
             rec->reserved[0] |= S5M2_PLG_REC_DESIRED_OFF;
             continue;
@@ -2192,7 +2486,11 @@ int mod_main(const struct lmod_api *host_api)
         }
 
         if (!already_resident) {
-            core_unload_owner(i, S5M2_DEINIT_UNLOAD);
+            if (core_unload_owner(i, S5M2_DEINIT_UNLOAD) != 0) {
+                rec->status = S5M2_PLG_ERR_SLOT;
+                s_ledger->failed_count++;
+                continue;
+            }
 
             if (hdr.abi_ver == LMOD_ABI_VER) {
                 struct lmod_hdr_view v1_hdr;
@@ -2347,3 +2645,4 @@ int mod_main(const struct lmod_api *host_api)
     core_clean_dcache(s_ledger, (u32)sizeof(*s_ledger));
     return 0;
 }
+#endif /* !S5M2_CORE_HOST_TEST */
