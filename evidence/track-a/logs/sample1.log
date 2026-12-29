@@ -1,0 +1,99 @@
+  Initial time-zone prompt
+  00-time-zone-prompt
+  Startup MENU/SET released
+  Time-zone editor
+  00a-time-zone-blend
+  Clock prompt
+  Clock editor
+  00b-clock-editor
+  Clock editor MENU/SET released
+  Wheel adjusted the clock
+  Clock saved
+  Clock confirmation dismissed
+  Lens prompt dismissed
+{
+  "02": {
+    "0x10f936a00": 12,
+    "0x10f9592f4": 1,
+    "0x10f959ccc": 1,
+    "0x10f98fac0": 1,
+    "0x11ce829c8": 2,
+    "0x11d5d9b78": 3,
+    "0x10f959c0c": 3,
+    "0x11d3a5848": 1,
+    "0x10f93c9d0": 1,
+    "0x11da1b590": 1,
+    "0x10f959cac": 2,
+    "0x10f936a80": 2,
+    "0x10f95a2dc": 1,
+    "0x11cd2d460": 1,
+    "0x11d25f570": 1,
+    "0x11d378800": 1,
+    "0x10f9380fc": 2,
+    "0x11cd2991c": 1,
+    "0x10f95ba50": 1,
+    "0x10f969758": 1,
+    "0x10f93c9d4": 1,
+    "0x11d263cdc": 1,
+    "0x10f959c4c": 1,
+    "0x10f959d2c": 1,
+    "0x10f956624": 1,
+    "0x11cd2c648": 1,
+    "0x11ce84dbc": 1,
+    "0x10f959e4c": 2,
+    "0x11d36c8a4": 1,
+    "0x11d2bddf4": 1,
+    "0x11ce85a9c": 1,
+    "0x11cdf9bd8": 1,
+    "0x10f942a0c": 1,
+    "0x11d513618": 1,
+    "0x11d73ad04": 1,
+    "0x11d25f5c8": 1,
+    "0x11ce85aa4": 1,
+    "0x11d76a54c": 1,
+    "0x11ce82a78": 1,
+    "0x11d4f6b38": 1
+  },
+  "03": {
+    "0x10f936a80": 1,
+    "0x10f95946c": 1,
+    "0x11d5d9b78": 51,
+    "0x11da9d56c": 1,
+    "0x10f959a4c": 1,
+    "0x10f936a00": 2,
+    "0x10f96bb94": 1,
+    "0x11da76f00": 1,
+    "0x10f959b6c": 1
+  },
+  "04": {
+    "0x10f959e0c": 3,
+    "0x11daa502c": 1,
+    "0x11daaccf0": 1,
+    "0x11d5d9b78": 20,
+    "0x11d337b70": 2,
+    "0x10f959ccc": 1,
+    "0x10f936a00": 10,
+    "0x11daa541c": 1,
+    "0x10f93cec0": 1,
+    "0x10f94e250": 1,
+    "0x10f98fac0": 1,
+    "0x11daa5510": 1,
+    "0x10f959a4c": 1,
+    "0x11da8ef5c": 1,
+    "0x10f93c9d4": 3,
+    "0x10f959c0c": 1,
+    "0x11da9f974": 1,
+    "0x11da5f49c": 1,
+    "0x11daa7644": 1,
+    "0x10f98f8ac": 1,
+    "0x10f942a0c": 1,
+    "0x10f94fb98": 1,
+    "0x11daa4b6c": 1,
+    "0x11da8e6e8": 1,
+    "0x10f959a8c": 1,
+    "0x10f955f48": 1,
+    "0x11da8fbc4": 1
+  },
+  "01": {}
+}
+QEMU rc 0

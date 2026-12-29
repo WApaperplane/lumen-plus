@@ -1,0 +1,34 @@
+QMP connected; completing stock first-run setup
+  Initial time-zone prompt
+  00-time-zone-prompt
+  Startup MENU/SET released
+  Time-zone editor
+  00a-time-zone-blend
+  Clock prompt
+  Clock editor
+  00b-clock-editor
+  Clock editor MENU/SET released
+  Wheel adjusted the clock
+  Clock saved
+  Clock confirmation dismissed
+  Lens prompt dismissed
+stock standby OSD: ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+RTOS trampoline observed; connecting GDB
+GDB ?: T05thread:01;
+GDB qC: QC01
+threads: ['01', '02', '03', '04']
+PhyMemMode: OK
+thread 01: pc=0xffffff8008117090 sp=0xffffff8008d53e90 cpsr=0x60000085 x0=0x4004c61000 x1=0xffffff8008bdd018 x29=0xffffff8008d53e90 x30=0xffffff800810566c
+thread 02: pc=0x11d5d9b78 sp=0x1180b0800 cpsr=0x80000085 x0=0x0 x1=0x1178b10f4 x29=0x0 x30=0x11d5d9b70
+thread 03: pc=0x11d5d9b78 sp=0x1180b7000 cpsr=0x80000085 x0=0x0 x1=0x1178b10f4 x29=0x0 x30=0x11d5d9b70
+thread 04: pc=0x10f936a00 sp=0x118e28530 cpsr=0x3c5 x0=0x0 x1=0x0 x29=0x0 x30=0x10f94b50c
+chosen vCPU thread: 03 pc=0x11d5d9b78 sp=0x1180b7000 cpsr=0x80000085 x0=0x0 x1=0x1178b10f4 x29=0x0 x30=0x11d5d9b70
+FW anchor word: 00000000 expected e1334279
+QEMU exit rc: -15
+Traceback (most recent call last):
+  File "/mnt/e/S5M2/lumen-plus/evidence/track-a/scripts/run_inject.py", line 421, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/e/S5M2/lumen-plus/evidence/track-a/scripts/run_inject.py", line 299, in main
+    raise RuntimeError('FW anchor mismatch')
+RuntimeError: FW anchor mismatch

@@ -1,0 +1,60 @@
+  Initial time-zone prompt
+  00-time-zone-prompt
+  Startup MENU/SET released
+  Time-zone editor
+  00a-time-zone-blend
+  Clock prompt
+  Clock editor
+  00b-clock-editor
+  Clock editor MENU/SET released
+  Wheel adjusted the clock
+  Clock saved
+  Clock confirmation dismissed
+  Lens prompt dismissed
+standby OSD: ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+GDB ?: T05thread:01;
+threads: m01
+PhyMemMode: OK
+wait 02 idle pc=0x10f936a00
+wait 02 idle pc=0x11cf1cbe0
+wait 02 idle pc=0x11d266c58
+wait 02 idle pc=0x10f959a8c
+wait 02 idle pc=0x11cf0e6b0
+wait 02 idle pc=0x10f95ba50
+saved CPU02: pc=0x11d5d9b78 sp=0x1180b0800 cpsr=0x80000085 x0=0x0 x1=0x1178b10f4 x29=0x0 x30=0x11d5d9b70
+--- standby probe ---
+[standby] armed probe pc=0x1c4500000 sp=0x1c4bffff0
+[standby] stop: T05thread:04;
+[standby] cpu02 at pc=0x1c4410004 sp=0x1c4bffff0 cpsr=0x80000085 x0=0x0 x1=0x0 x29=0x0 x30=0x1c4410000
+[standby] drive 0: rc=61726 handle=0xdeadbeefcafebabe tag=0x1234
+[standby] drive 1: rc=61726 handle=0xdeadbeefcafebabe tag=0x1235
+[standby] drive 2: rc=61726 handle=0xdeadbeefcafebabe tag=0x1236
+[standby] drive 3: rc=61726 handle=0xdeadbeefcafebabe tag=0x1237
+[standby] drive 4: rc=61726 handle=0xdeadbeefcafebabe tag=0x1238
+[standby] drive 5: rc=61726 handle=0xdeadbeefcafebabe tag=0x1239
+[standby] drive 6: rc=61726 handle=0xdeadbeefcafebabe tag=0x123a
+[standby] drive 7: rc=61726 handle=0xdeadbeefcafebabe tag=0x123b
+[standby] restoring original vCPU context: OK
+playback OSD: ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+--- playback probe ---
+wait 02 idle-before-playback pc=0x11dad1c4c
+wait 02 idle-before-playback pc=0x10f955f48
+wait 02 idle-before-playback pc=0x11d523974
+wait 02 idle-before-playback pc=0x11d4ffec4
+wait 02 idle-before-playback pc=0x10f936a00
+wait 02 idle-before-playback pc=0x10f95b13c
+wait 02 idle-before-playback pc=0x10f959cac
+pre-playback CPU02: pc=0x11d5d9b78 sp=0x1180b0800 cpsr=0x80000085 x0=0x0 x1=0x1178b10f4 x29=0x0 x30=0x11d5d9b70
+[playback] armed probe pc=0x1c4500000 sp=0x1c4bffff0
+[playback] stop: T05thread:04;
+[playback] cpu02 at pc=0x1c4410004 sp=0x1c4bffff0 cpsr=0x80000085 x0=0x0 x1=0x0 x29=0x0 x30=0x1c4410000
+[playback] drive 0: rc=61726 handle=0xdeadbeefcafebabe tag=0x1234
+[playback] drive 1: rc=61726 handle=0xdeadbeefcafebabe tag=0x1235
+[playback] drive 2: rc=61726 handle=0xdeadbeefcafebabe tag=0x1236
+[playback] drive 3: rc=61726 handle=0xdeadbeefcafebabe tag=0x1237
+[playback] drive 4: rc=61726 handle=0xdeadbeefcafebabe tag=0x1238
+[playback] drive 5: rc=61726 handle=0xdeadbeefcafebabe tag=0x1239
+[playback] drive 6: rc=61726 handle=0xdeadbeefcafebabe tag=0x123a
+[playback] drive 7: rc=61726 handle=0xdeadbeefcafebabe tag=0x123b
+[playback] restoring original vCPU context: OK
+QEMU rc: 0

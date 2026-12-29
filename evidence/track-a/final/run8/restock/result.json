@@ -1,0 +1,89 @@
+{
+  "bulb_sha256": "18b05f26e13aafbb9d43a9df98f8409f998b8fcc41fc444a63ac101d30565fb6",
+  "bulb_len": 4106,
+  "screenshots": [
+    "G1-stock-standby",
+    "G8-restock-qmenu",
+    "G8-restock-oem-menu",
+    "G8-restock-standby"
+  ],
+  "steps": {
+    "g8_restock": "PASS"
+  },
+  "mode": "restock",
+  "nand": "/root/s5m2-v37/work/track-a/final/run8/nand-restock.raw",
+  "card": "/root/s5m2-v37/work/track-a/final/run8/card-restock.raw",
+  "nand_sha256_before": "55be4be485cb899425c04c7a834eaaec0c33982166137d545f0d4a5c0ca241fb",
+  "card_sha256_before": "84835e87705202c233de39342205fda177531a5989e6e09f7e0ddf0e12b46241",
+  "g8": {
+    "ui_magic_before": "0x0",
+    "ui_raw_before": {
+      "magic": "0x0",
+      "ver": 0,
+      "open": 0,
+      "pane": 0,
+      "tab": 0,
+      "row": 0,
+      "scroll": 0,
+      "frames": 0,
+      "keys": 0,
+      "triggers": 0,
+      "page_count": 0,
+      "hud_count": 0,
+      "last_vg_err": 0,
+      "opt": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "option_open": 0,
+      "option_cursor": 0,
+      "subpage": 0,
+      "parent_row": 0,
+      "dialog": 0,
+      "accept": 0,
+      "dark": 0,
+      "notice": 0,
+      "osd": [
+        "0x0",
+        "0x0",
+        "0x1001",
+        "0x0",
+        "0x10107e7",
+        "0x1",
+        "0x0",
+        "0x0"
+      ]
+    },
+    "stock_qmenu_osd": [
+      "0x0",
+      "0x0",
+      "0x115d",
+      "0x0",
+      "0x10107e7",
+      "0x1",
+      "0x0",
+      "0x0"
+    ],
+    "stock_oem_menu_osd": [
+      "0x0",
+      "0x0",
+      "0x10ed",
+      "0x0",
+      "0x10107e7",
+      "0x1",
+      "0x0",
+      "0x0"
+    ]
+  },
+  "qemu_rc": 0,
+  "nand_sha256_after": "55be4be485cb899425c04c7a834eaaec0c33982166137d545f0d4a5c0ca241fb",
+  "card_sha256_after": "84835e87705202c233de39342205fda177531a5989e6e09f7e0ddf0e12b46241",
+  "nand_unchanged": true,
+  "card_changed_expected_non_nand": false
+}

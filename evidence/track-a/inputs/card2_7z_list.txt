@@ -1,0 +1,51 @@
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=C.UTF-8 Threads:12 OPEN_MAX:10240
+
+Scanning the drive for archives:
+1 file, 4294967296 bytes (4096 MiB)
+
+Listing archive: /root/s5m2-v37/work/track-a/card2.initial.raw
+
+--
+Path = /root/s5m2-v37/work/track-a/card2.initial.raw
+Type = MBR
+Physical Size = 4294967296
+----
+Path = 0.fat
+Size = 4290772992
+File System = FAT32
+Offset = 4194304
+Primary = +
+Begin CHS = 0-130-3
+End CHS = 522-42-32
+--
+Path = 0.fat
+Type = FAT
+Physical Size = 4290772992
+File System = FAT32
+Cluster Size = 32768
+Free Space = 4285825024
+Headers Size = 4390912
+Label = LUMIX
+Sector Size = 512
+
+   Date      Time    Attr         Size   Compressed  Name
+------------------- ----- ------------ ------------  ------------------------
+2026-12-28 21:06:08 D....                            DCIM
+2026-12-28 22:07:58 D....                            LUMIX
+2026-12-28 22:07:58 D....                            LUTS
+2026-12-28 22:07:58 ....A         4106        32768  BULB.TXT
+2026-12-28 21:06:08 D....                            DCIM/100_PANA
+2026-12-28 21:06:08 ....A       185586       196608  DCIM/100_PANA/P1000001.JPG
+2026-12-28 22:07:58 D....                            LUMIX/MODS
+2026-12-28 22:07:58 ....A        93032        98304  LUMIX/LUMEN.LMD
+2026-12-28 22:07:58 ....A           48        32768  LUMIX/MODS/LIST.TXT
+2026-12-28 22:07:58 ....A        14648        32768  LUMIX/MODS/FLSHFST.LMD
+2026-12-28 22:07:58 ....A         6528        32768  LUMIX/MODS/SHUTTER.LMD
+2026-12-28 22:07:58 ....A        12088        32768  LUMIX/MODS/SDLUT.LMD
+2026-12-28 22:07:58 ....A        20520        32768  LUTS/IDENT.CUBE
+2026-12-28 22:07:58 ....A        20523        32768  LUTS/SWAPRB.CUBE
+2026-12-28 22:07:58 ....A        10259        32768  LUTS/BROKEN.CUBE
+------------------- ----- ------------ ------------  ------------------------
+2026-12-28 22:07:58             367338       557056  10 files, 5 folders

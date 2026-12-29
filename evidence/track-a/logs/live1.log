@@ -1,0 +1,40 @@
+setup
+  Initial time-zone prompt
+  00-time-zone-prompt
+  Startup MENU/SET released
+  Time-zone editor
+  00a-time-zone-blend
+  Clock prompt
+  Clock editor
+  00b-clock-editor
+  Clock editor MENU/SET released
+  Wheel adjusted the clock
+  Clock saved
+  Clock confirmation dismissed
+  Lens prompt dismissed
+standby OSD: ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+prime playback
+  Playback button released
+  playback page 0x3001
+  photo_playing
+photo playing
+  Playback button released 2
+  standby page 0x1001
+back standby OSD: ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+pre nonzero {'state': 0, 'slot4': 0, 'ledger': 0}
+GDB ? T05thread:01;
+Phy OK
+Z0 OK
+stop T05thread:04;
+captured 04 pc=0x11d0aba10 sp=0x118ebaf50 cpsr=0x80000005 x0=0x118ebaff0 x1=0x918 x29=0x0 x30=0x11d0abc90 x18=0x5ea705000
+z0 E22
+LMOD {"magic": "0x5453444c", "ver": 3, "done": 1, "busy": 0, "calls": 1, "attempts": 1, "last_rc": 0, "last_rc_signed": 0, "flags": "0x1000000", "loaded_count": 1, "rollback_used": 0, "mod_tag": "0x454d554c", "load_size": 92968, "log": "ok", "consecutive_fail": 0, "last_mount_rc": 0, "active_drive": 0, "probe_rc": 0}
+slot4 first64 fd7bbea9f44f01a993018ad269aa8652b354a0f26948aa72fd0300913300c0f268425fb81f01096b61000054680240b988000034f44f41a9fd7bc2a8c0035fd6
+ledger first160 b'DKLG\x01\x00\x00\x00\x01\x00\x00\x00\x04\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00@\x00\x00\x00\xf0\x01\x00\x00sdlut ready\nplugin ok\nplugin ok\nplugin ok\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+interrupt stop T02thread:04;
+z0 after hit E22
+parked 04 0x1c4410004
+G restore OK
+restored match True 0x11d0aba10
+post OSD ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+CTRL_READY /root/s5m2-v37/work/track-a/live1/run/ctrl.sock

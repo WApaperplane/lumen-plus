@@ -1,0 +1,159 @@
+{
+  "tag": "ident",
+  "meta": {
+    "magic": "0x50483553",
+    "ver": 1,
+    "bcount": 3,
+    "active": 2,
+    "tallocs": 5,
+    "tfrees": 3,
+    "reused": 0,
+    "smu_id": "0x100000111e71a90",
+    "slab_pa": "0x47df6d380",
+    "slab_va": "0x17df6d380",
+    "slab_size": 16777216,
+    "used": 695232,
+    "peak": 3008064,
+    "blocks": [
+      {
+        "i": 0,
+        "off": 0,
+        "size": 498624,
+        "owner": 0,
+        "state": 2
+      },
+      {
+        "i": 1,
+        "off": 498624,
+        "size": 196608,
+        "owner": 2,
+        "state": 2
+      },
+      {
+        "i": 2,
+        "off": 695232,
+        "size": 16081984,
+        "owner": 4294967295,
+        "state": 1
+      }
+    ]
+  },
+  "gst_offsets": [
+    "0x0"
+  ],
+  "states": [
+    {
+      "active": 1,
+      "stopped": 0,
+      "busy": 0,
+      "generation": 1,
+      "readers": 0,
+      "changing": 0,
+      "error_code": 0,
+      "card_slot": 0,
+      "mounted": "0x7f99968fc0",
+      "root_prefix": "\\LUTS\\",
+      "dir_count": 1,
+      "file_count": 3,
+      "cur_dir": 0,
+      "cur_page": 0,
+      "target_layer": 0,
+      "style_override": 0,
+      "stock_sel": [
+        1,
+        2,
+        0,
+        0,
+        41,
+        41,
+        100,
+        100
+      ],
+      "live_sel": [
+        1,
+        2,
+        1,
+        0,
+        2,
+        41,
+        100,
+        100
+      ],
+      "dirs": [
+        {
+          "name": "",
+          "first": 0,
+          "count": 3
+        }
+      ],
+      "files": [
+        {
+          "dir_idx": 0,
+          "name": "IDENT~1.CUB"
+        },
+        {
+          "dir_idx": 0,
+          "name": "SWAPRB~1.CUB"
+        },
+        {
+          "dir_idx": 0,
+          "name": "BROKEN~1.CUB"
+        }
+      ],
+      "layers": [
+        {
+          "valid": 1,
+          "base_style": 0,
+          "grid_n": 9,
+          "rgb_bytes": 4374,
+          "crc32": "0x683ccc6d",
+          "file_idx": 0,
+          "file_name": "IDENT~1.CUB",
+          "title": "Identity Test",
+          "rgb_sha256": "816d065ed20008c2923be4952d03d978011d7679fd4a3159dbb61f7bd1758837",
+          "rgb_first24": "000000000000002000000000004000000000006000000000",
+          "rgb_nonzero": 2916
+        },
+        {
+          "valid": 0,
+          "base_style": 0,
+          "grid_n": 0,
+          "rgb_bytes": 0,
+          "crc32": "0x0",
+          "file_idx": 0,
+          "file_name": "IDENT~1.CUB",
+          "title": "",
+          "rgb_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rgb_first24": "",
+          "rgb_nonzero": 0
+        }
+      ],
+      "slab_offset": "0x0",
+      "va": "0x17df6d380",
+      "pa": "0x47df6d380"
+    }
+  ],
+  "layer_rgb": {
+    "layer0": {
+      "valid": 1,
+      "grid_n": 9,
+      "rgb_bytes": 4374,
+      "crc32": "0x683ccc6d",
+      "file_idx": 0,
+      "path": "/root/s5m2-v37/work/track-a/final/run8/main/rgb_ident_layer0.bin",
+      "sha256": "816d065ed20008c2923be4952d03d978011d7679fd4a3159dbb61f7bd1758837"
+    },
+    "layer1": {
+      "valid": 0,
+      "grid_n": 0,
+      "rgb_bytes": 0,
+      "crc32": "0x0",
+      "file_idx": 0,
+      "path": "/root/s5m2-v37/work/track-a/final/run8/main/rgb_ident_layer1.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "meta_sha256": "16948602e8d2573d716bc83593a04092c9f621cfd389cb4a462ba893a8dae0d2",
+  "slab_pa": "0x47df6d380",
+  "slab_sha256": "8870d13acb193fdb14a1f9a8c7bbae876c3a51af494d0e81b1c24562cc32767f"
+}

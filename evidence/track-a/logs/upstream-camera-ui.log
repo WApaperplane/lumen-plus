@@ -1,0 +1,34 @@
+LCD regression artifacts: /root/s5m2-v37/work/track-a/upstream-lcd/run-yl9gz0r3
+Created /tmp/s5m2-lcd-dwzw7ncf/slot1.raw (4 GiB SDHC, MBR, FAT32)
+Copied /root/s5m2-v37/emulator/tests/fixtures/P1000001.JPG to /DCIM/100_PANA/P1000001.JPG
+  Initial time-zone prompt
+  00-time-zone-prompt
+  Startup MENU/SET released
+  Time-zone editor
+  00a-time-zone-blend
+  Clock prompt
+  Clock editor
+  00b-clock-editor
+  Clock editor MENU/SET released
+  Wheel adjusted the clock
+  Clock saved
+  Clock confirmation dismissed
+  Lens prompt dismissed
+  01-standby-P
+  02-open-menu
+  03-exposure-row-P
+  04-P-selected
+  04a-mouse-back
+  04b-mouse-select
+  05-A-selected
+  06-exposure-row-A
+  07-half-press-standby-A
+  08-reopened-menu
+  09-back-standby-A
+  Playback button released
+  Firmware entered page 0x3001
+  10-playback-A17
+  Playback button released
+  Firmware entered page 0x1001
+  11-back-from-playback-A
+PASS: cold boot, controls, exposure P to A, playback of the SD photo and return to standby.

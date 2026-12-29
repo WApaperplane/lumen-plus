@@ -1,0 +1,21 @@
+QMP connected; waiting RTOS trampoline...
+GDB connected
+stop reply: T05thread:01;
+current thread: QC01
+threads: m01
+thread ids: ['01', '02', '03', '04']
+PhyMemMode: OK
+orig @0x4C4400000 len: 128 00000000000000000000000000000000
+write test: OK
+readback: 000102030405060708090a0b0c0d0e0f match= True
+restore test: OK
+Hg 01: OK
+  tid=01 g_len=536
+Hg 02: OK
+  tid=02 g_len=536
+Hg 03: OK
+  tid=03 g_len=536
+Hg 04: OK
+  tid=04 g_len=536
+vCont note: timed out
+QEMU rc: -15

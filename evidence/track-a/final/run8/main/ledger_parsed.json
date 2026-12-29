@@ -1,0 +1,64 @@
+{
+  "magic": "0x474c4b44",
+  "core_ver": 1,
+  "list_found": 1,
+  "listed_count": 4,
+  "loaded_count": 3,
+  "failed_count": 0,
+  "kv_active_slot": 0,
+  "kv_generation": 0,
+  "kv_flush_count": 0,
+  "rollback_used": 64,
+  "backup_used": 496,
+  "log": "sdlut ready\nplugin ok\nplugin ok\nplugin ok",
+  "records": [
+    {
+      "index": 0,
+      "name": "SDLUT.LMD",
+      "load_va": "0x102a60000",
+      "code_size": 11864,
+      "crc32": "0xb001c046",
+      "init_rc": 0,
+      "status": 0,
+      "patches_applied": 0
+    },
+    {
+      "index": 1,
+      "name": "FLSHFST.LMD",
+      "load_va": "0x102a64000",
+      "code_size": 14112,
+      "crc32": "0xa33a167e",
+      "init_rc": 0,
+      "status": 0,
+      "patches_applied": 0
+    },
+    {
+      "index": 2,
+      "name": "SHUTTER.LMD",
+      "load_va": "0x102a68000",
+      "code_size": 6408,
+      "crc32": "0x1eca1684",
+      "init_rc": 0,
+      "status": 0,
+      "patches_applied": 1
+    },
+    {
+      "index": 3,
+      "name": "SDCACHE.LMD",
+      "load_va": "0x0",
+      "code_size": 0,
+      "crc32": "0x0",
+      "init_rc": 0,
+      "status": 7,
+      "patches_applied": 0
+    }
+  ],
+  "heap": {
+    "slab_va": "0x17df6d380",
+    "slab_pa": "0x47df6d380",
+    "slab_size": 16777216,
+    "used_bytes": 695232,
+    "active_blocks": 2,
+    "reused_count": 0
+  }
+}

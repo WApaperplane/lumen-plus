@@ -1,0 +1,10 @@
+Track-A status
+phase: COMPLETE (run8 final clean three-mode pass)
+updated: 2026-12-29 00:20 CST (Asia/Shanghai)
+final_run_dir: /root/s5m2-v37/work/track-a/final/run8 (archived at evidence/track-a/final/run8)
+mode_rc: main=0 nosdlut=0 restock=0; qemu_rc=0 all; no residual qemu-system after run
+nand_and_stock: disposable NAND SHA-256 before/after each mode = 55be4be485cb899425c04c7a834eaaec0c33982166137d545f0d4a5c0ca241fb (unchanged); stock.raw SHA-256 start/after-main/after-nosdlut/after-restock same
+gates: G1 PASS; G4 PASS (LMOD done=1 last_rc=0 loaded_count=1 mod_tag=0x454d554c load_size=92968; LUMEN ABI1 entry 0x102A0133C; slot4 sha dfdbf481...); G5 PASS (Fn 78 steps fn_misses=0 fn=0x130 EEPROM/live=0x130; Lumen UI magic 0x49553553 ver2 open1; Shoot SD Unlimited LUT subpage17); G6a IDENT PASS (active1 gen1 err0 sha 816d065e... crc 0x683ccc6d, matches cube source; OEM live [1,2,1,0,2,41,100,100]); G6b SWAPRB PASS (active1 gen2 err0 sha afaf2846... crc 0x6f6cb756, 729/729 R/B mismatch0); G6c BROKEN PASS (err3 notice2 gen2 SWAPRB preserved, UI Action failed); G6d disable PASS (active0 gen3, OEM GS live view restored [1,2,0,0,41,41,100,100], toggle OFF); G7 nosdlut PASS (Lumen core LMOD ok; ledger listed4 loaded2 failed1, SDLUT status1 load_va0, FLSHFST/SHUTTER status0; UI page_count2 hud_count1, Shoot 2/4 no SD Unlimited LUT row; row0->1->0 frames 8/10/12)
+g8_restock: PASS (fresh boot UI magic 0x0, Q.MENU OSD 0x115d, OEM menu OSD 0x10ed, screenshots archived; card unchanged 84835e...)
+artifacts: evidence/track-a/REPORT.md, MATRIX.md, PLAN.md, patches/harness_changes.md, final/run8/{COMMANDS.md,MANIFEST.sha256,main,nosdlut,restock}, inputs/{source_sha256.txt,lmod_headers.json,card*_7z_list.txt}
+scope: RAM debug entry in stock RTOS context (not Service Mode op 0x66, not host/baremetal mock, no real hardware/physical card); QEMU ISP does not support real image processing, active LUT buffer/internal state/OEM GS view/UI only; no NAND write, no signature bypass, no key/crypto operations.

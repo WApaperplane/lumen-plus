@@ -1,0 +1,32 @@
+QMP connected; completing first-run setup
+  Initial time-zone prompt
+  00-time-zone-prompt
+  Startup MENU/SET released
+  Time-zone editor
+  00a-time-zone-blend
+  Clock prompt
+  Clock editor
+  00b-clock-editor
+  Clock editor MENU/SET released
+  Wheel adjusted the clock
+  Clock saved
+  Clock confirmation dismissed
+  Lens prompt dismissed
+standby OSD: ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+pre-call nonzero: state=0 slot4[4k]=0 ledger[8k]=0
+GDB initial ?: T05thread:01;
+PhyMemMode: OK
+break site 0x11ca37064 word=0xb0f97830
+Z0: OK
+QEMU exit rc: -15
+Traceback (most recent call last):
+  File "/mnt/e/S5M2/lumen-plus/evidence/track-a/scripts/run_track_a_osaltask.py", line 299, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/e/S5M2/lumen-plus/evidence/track-a/scripts/run_track_a_osaltask.py", line 132, in main
+    stop = rsp._read_pkt_raw(10)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/S5M2/lumen-plus/evidence/track-a/scripts/run_inject.py", line 77, in _read_pkt_raw
+    ch = self.s.recv(1)
+         ^^^^^^^^^^^^^^
+TimeoutError: timed out

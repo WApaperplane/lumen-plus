@@ -1,0 +1,29 @@
+QMP connected; completing first-run setup
+  Initial time-zone prompt
+  00-time-zone-prompt
+  Startup MENU/SET released
+  Time-zone editor
+  00a-time-zone-blend
+  Clock prompt
+  Clock editor
+  00b-clock-editor
+  Clock editor MENU/SET released
+  Wheel adjusted the clock
+  Clock saved
+  Clock confirmation dismissed
+  Lens prompt dismissed
+standby OSD: ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+priming stock SD mount: waiting for playback button release
+  Playback button released
+  Firmware entered playback page 0x3001
+playback OSD: ['0x0', '0x1', '0x3001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+QEMU exit rc: -15
+Traceback (most recent call last):
+  File "/mnt/e/S5M2/lumen-plus/evidence/track-a/scripts/run_track_a_osaltask.py", line 321, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/e/S5M2/lumen-plus/evidence/track-a/scripts/run_track_a_osaltask.py", line 127, in main
+    cam.wait("back to standby 0x1001", cam.osd,
+  File "/root/s5m2-v37/emulator/tests/camera-ui.py", line 112, in wait
+    raise RuntimeError(f'{label} timed out; OSD {self.osd()}, app {self.words(0x415D9B100, 1)[0]:#x}')
+RuntimeError: back to standby 0x1001 timed out; OSD [0, 0, 12289, 0, 16844775, 1, 0, 0], app 0x5ac

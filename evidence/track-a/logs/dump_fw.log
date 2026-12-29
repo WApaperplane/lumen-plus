@@ -1,0 +1,3 @@
+global ptr @11cf34320 = 0x10fa4b26c
+qword @11cf34318 = 0xd65f03c0910843ff @328= 0x0
+QEMU rc -15

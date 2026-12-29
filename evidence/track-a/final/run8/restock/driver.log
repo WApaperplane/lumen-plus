@@ -1,0 +1,16 @@
+INPUT nand /root/s5m2-v37/work/track-a/final/run8/nand-restock.raw 55be4be485cb899425c04c7a834eaaec0c33982166137d545f0d4a5c0ca241fb
+INPUT card /root/s5m2-v37/work/track-a/final/run8/card-restock.raw 84835e87705202c233de39342205fda177531a5989e6e09f7e0ddf0e12b46241
+CMD /root/s5m2-v37/emulator/run.sh --camera-ui --display none --boot-from-nand --nand-raw /root/s5m2-v37/work/track-a/final/run8/nand-restock.raw --sd-image /root/s5m2-v37/work/track-a/final/run8/card-restock.raw --qemu-args -monitor none -qmp unix:/root/s5m2-v37/work/track-a/final/run8/restock/qmp.sock,server=on,wait=off -gdb unix:/root/s5m2-v37/work/track-a/final/run8/restock/gdb.sock,server=on,wait=off
+ENV {'S5M2_ALLOW_CUSTOM_BLOCK': '1', 'S5M2_TIMEOUT': '0', 'S5M2_RTOS_DELAY_MS': '1500', 'S5M2_LOG': '/root/s5m2-v37/work/track-a/final/run8/restock/uart.log'}
+=== MODE restock ===
+setup: complete_first_setup
+standby OSD: ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+SHOT G1-stock-standby 9819
+UI magic on fresh boot before any Lumen action 0x0
+stock Q-menu OSD ['0x0', '0x0', '0x115d', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+SHOT G8-restock-qmenu 22681
+SHOT G8-restock-oem-menu 73153
+SHOT G8-restock-standby 8881
+QEMU rc 0
+OUTPUT nand 55be4be485cb899425c04c7a834eaaec0c33982166137d545f0d4a5c0ca241fb unchanged True
+OUTPUT card 84835e87705202c233de39342205fda177531a5989e6e09f7e0ddf0e12b46241 changed False

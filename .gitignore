@@ -21,6 +21,11 @@
 !requirements.txt
 !docs/**/*.txt
 !docs/**/*.TXT
+!evidence/track-a/status.txt
+!evidence/track-a/status_body.txt
+!evidence/track-a/inputs/source_sha256.txt
+!evidence/track-a/inputs/card2_7z_list.txt
+!evidence/track-a/inputs/card_nosdlut_7z_list.txt
 .env
 *.key
 *.pem

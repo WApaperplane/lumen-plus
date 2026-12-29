@@ -1,0 +1,49 @@
+QMP connected; completing first-run setup
+  Initial time-zone prompt
+  00-time-zone-prompt
+  Startup MENU/SET released
+  Time-zone editor
+  00a-time-zone-blend
+  Clock prompt
+  Clock editor
+  00b-clock-editor
+  Clock editor MENU/SET released
+  Wheel adjusted the clock
+  Clock saved
+  Clock confirmation dismissed
+  Lens prompt dismissed
+standby OSD: ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+priming stock SD mount: waiting for playback button release
+  Playback button released
+  Firmware entered playback page 0x3001
+playback OSD: ['0x0', '0x3', '0x3001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+pre-call nonzero: state=0 slot4[4k]=0 ledger[8k]=0
+GDB initial ?: T05thread:01;
+PhyMemMode: OK
+break site 0x11d0aba10 word=0x97fffcac
+Z0: OK
+breakpoint hit thread=04 pc=0x11d0aba10 lr=0x11d0abc90
+captured context: pc=0x11d0aba10 sp=0x118ebaf50 cpsr=0x80000005 x0=0x118ebaff0 x1=0x840 x29=0x0 x30=0x11d0abc90 x18=0x5fe559000
+remove breakpoint z0: E22
+writing BULB.TXT to PA 0x4c4400000 len 4106
+BULB verify OK sha256 18b05f26e13aafbb9d43a9df98f8409f998b8fcc41fc444a63ac101d30565fb6
+armed site-derived context: pc=0x1c4400000 sp=0x1c4bffff0 cpsr=0x80000005 x0=0x100a x1=0x0 x29=0x0 x30=0x1c4410000
+resumed BULB inside RTOS task context (site 0x11d0aba10); polling LMOD state
+state +0.00s: {'magic': '0x0', 'ver': 0, 'done': 0, 'busy': 0, 'calls': 0, 'attempts': 0, 'last_rc': 0, 'last_rc_signed': 0, 'flags': '0x0', 'loaded_count': 0, 'rollback_used': 0, 'mod_tag': '0x0', 'load_size': 0, 'log': '', 'consecutive_fail': 0, 'last_mount_rc': 0, 'active_drive': 0, 'probe_rc': 0}
+state +0.12s: {'magic': '0x5453444c', 'ver': 3, 'done': 0, 'busy': 1, 'calls': 1, 'attempts': 1, 'last_rc': 0, 'last_rc_signed': 0, 'flags': '0x1000000', 'loaded_count': 0, 'rollback_used': 0, 'mod_tag': '0x0', 'load_size': 0, 'log': '', 'consecutive_fail': 0, 'last_mount_rc': 0, 'active_drive': 0, 'probe_rc': 0}
+state +0.53s: {'magic': '0x5453444c', 'ver': 3, 'done': 1, 'busy': 0, 'calls': 1, 'attempts': 1, 'last_rc': 0, 'last_rc_signed': 0, 'flags': '0x1000000', 'loaded_count': 1, 'rollback_used': 0, 'mod_tag': '0x454d554c', 'load_size': 92968, 'log': 'ok', 'consecutive_fail': 0, 'last_mount_rc': 0, 'active_drive': 0, 'probe_rc': 0}
+bridge completed after 0.53s
+slot4 first64: fd7bbea9f44f01a993018ad269aa8652b354a0f26948aa72fd0300913300c0f268425fb81f01096b61000054680240b988000034f44f41a9fd7bc2a8c0035fd6
+ledger first64: 444b4c4701000000010000000400000003000000000000000000000000000000000000000000000040000000f001000073646c75742072656164790a706c7567
+interrupt stop: T02thread:04;
+? after interrupt: T05thread:04;
+thread 01 after call: pc=0xffffff8008117090 sp=0xffffff8008d53e90 cpsr=0x60000085 x0=0x4004c61000 x1=0xffffff8008bdd018 x29=0xffffff8008d53e90 x30=0xffffff800810566c
+thread 02 after call: pc=0x11d5d9b78 sp=0x1180b0800 cpsr=0x80000085 x0=0x0 x1=0x1178b10f4 x29=0x0 x30=0x11d5d9b70
+thread 03 after call: pc=0x11d5d9b78 sp=0x1180b7000 cpsr=0x80000085 x0=0x0 x1=0x1178b10f4 x29=0x0 x30=0x11d5d9b70
+thread 04 after call: pc=0x1c4410004 sp=0x1c4bffff0 cpsr=0x600003c5 x0=0x0 x1=0x0 x29=0x0 x30=0x1c4410000
+parked thread: 04 pc=0x1c4410004 sp=0x1c4bffff0 cpsr=0x600003c5 x0=0x0 x1=0x0 x29=0x0 x30=0x1c4410000
+G restore full original TSK4302 context: OK
+restored context verified identical to captured TSK4302 context
+post-call OSD: ['0x0', '0x0', '0x3001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+done
+QEMU exit rc: 0

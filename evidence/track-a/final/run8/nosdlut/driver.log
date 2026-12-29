@@ -1,0 +1,127 @@
+INPUT nand /root/s5m2-v37/work/track-a/final/run8/nand-nosdlut.raw 55be4be485cb899425c04c7a834eaaec0c33982166137d545f0d4a5c0ca241fb
+INPUT card /root/s5m2-v37/work/track-a/final/run8/card-nosdlut.raw 972425e2e9f3f3669bf96d20b48bf06ec91a655710a53fe4988bebe75217cde9
+CMD /root/s5m2-v37/emulator/run.sh --camera-ui --display none --boot-from-nand --nand-raw /root/s5m2-v37/work/track-a/final/run8/nand-nosdlut.raw --sd-image /root/s5m2-v37/work/track-a/final/run8/card-nosdlut.raw --qemu-args -monitor none -qmp unix:/root/s5m2-v37/work/track-a/final/run8/nosdlut/qmp.sock,server=on,wait=off -gdb unix:/root/s5m2-v37/work/track-a/final/run8/nosdlut/gdb.sock,server=on,wait=off
+ENV {'S5M2_ALLOW_CUSTOM_BLOCK': '1', 'S5M2_TIMEOUT': '0', 'S5M2_RTOS_DELAY_MS': '1500', 'S5M2_LOG': '/root/s5m2-v37/work/track-a/final/run8/nosdlut/uart.log'}
+=== MODE nosdlut ===
+setup: complete_first_setup
+standby OSD: ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+SHOT G1-stock-standby 10485
+prime playback (activate stock DFS mount)
+photo playing
+back standby OSD: ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+pre nonzero {'state': 0, 'slot4': 0, 'ledger': 0}
+GDB ? T05thread:01;
+Phy OK
+Z0 OK
+stop T05thread:04;
+captured 04 pc=0x11d0aba10 sp=0x118ebaf50 cpsr=0x80000005 x0=0x118ebaff0 x1=0x8ec x29=0x0 x30=0x11d0abc90 x18=0x5ea705000
+z0 E22
+LMOD {"magic": "0x5453444c", "ver": 3, "done": 1, "busy": 0, "calls": 1, "attempts": 1, "last_rc": 0, "last_rc_signed": 0, "flags": "0x1000000", "loaded_count": 1, "rollback_used": 0, "mod_tag": "0x454d554c", "load_size": 92968, "log": "ok", "consecutive_fail": 0, "last_mount_rc": 0, "active_drive": 0, "probe_rc": 0}
+slot4 first64 fd7bbea9f44f01a993018ad269aa8652b354a0f26948aa72fd0300913300c0f268425fb81f01096b61000054680240b988000034f44f41a9fd7bc2a8c0035fd6
+ledger first160 b'DKLG\x01\x00\x00\x00\x01\x00\x00\x00\x04\x00\x00\x00\x02\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00@\x00\x00\x00\xf0\x01\x00\x00plugin ok\nplugin ok\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+ledger strings ['DKLG', 'plugin ok', 'plugin ok', 'SDLUT.LMD', 'FLSHFST.LMD', 'SHUTTER.LMD', 'SDCACHE.LMD']
+interrupt stop T02thread:04;
+z0 after hit E22
+parked 04 0x1c4410004
+G restore OK
+restored match True 0x11d0aba10
+post OSD ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+SHOT G4-post-restore-standby 9499
+Fn picker long-press attempt 1
+Fn picker OSD ['0x0', '0x0', '0x1001', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+Fn picker long-press attempt 2
+Fn picker OSD ['0x0', '0x0', '0x4011', '0x0', '0x10107e7', '0x1', '0x0', '0x0']
+SHOT G5-fn-picker 67842
+fn cursor initial {'pg': 41, 'row': 75, 'fn': 54, 'col': 2, 'raw': '294b3600000000000000020000000000', 'bytes': [41, 75, 54, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0]}
+fn step 1 0x36 pg 41 row 75 col 2
+fn step 2 0x69 pg 41 row 74 col 2
+fn step 3 0xb4 pg 41 row 74 col 2
+fn step 4 0x138 pg 41 row 74 col 2
+fn step 5 0x136 pg 41 row 74 col 2
+fn step 6 0xe1 pg 41 row 74 col 2
+fn step 7 0xc7 pg 41 row 74 col 2
+fn step 8 0xcf pg 41 row 74 col 2
+fn step 9 0xe0 pg 41 row 74 col 2
+fn step 10 0x11b pg 41 row 73 col 2
+fn step 11 0xf2 pg 41 row 73 col 2
+fn step 12 0x119 pg 41 row 73 col 2
+fn step 13 0xf1 pg 41 row 73 col 2
+fn step 14 0x113 pg 41 row 73 col 2
+fn step 15 0xc6 pg 41 row 73 col 2
+fn step 16 0xfc pg 41 row 73 col 2
+fn step 17 0xce pg 41 row 73 col 2
+fn step 18 0x117 pg 40 row 72 col 2
+fn step 19 0x39 pg 40 row 72 col 2
+fn step 20 0x104 pg 40 row 72 col 2
+fn step 21 0x12d pg 40 row 72 col 2
+fn step 22 0x27 pg 40 row 72 col 2
+fn step 23 0x26 pg 40 row 72 col 2
+fn step 24 0x60 pg 40 row 72 col 2
+fn step 25 0x103 pg 40 row 71 col 2
+fn step 26 0x137 pg 40 row 71 col 2
+fn step 27 0x135 pg 40 row 71 col 2
+fn step 28 0x73 pg 40 row 71 col 2
+fn step 29 0x4 pg 40 row 71 col 2
+fn step 30 0x51 pg 40 row 71 col 2
+fn step 31 0x6e pg 40 row 71 col 2
+fn step 32 0x2c pg 40 row 71 col 2
+fn step 33 0x6f pg 40 row 70 col 2
+fn step 34 0x17 pg 40 row 70 col 2
+fn step 35 0x16 pg 40 row 70 col 2
+fn step 36 0x110 pg 40 row 69 col 2
+fn step 37 0x11 pg 40 row 69 col 2
+fn step 38 0xc3 pg 40 row 69 col 2
+fn step 39 0xfe pg 40 row 69 col 2
+fn step 40 0xfd pg 40 row 69 col 2
+fn step 41 0x50 pg 40 row 69 col 2
+fn step 42 0x1f pg 40 row 69 col 2
+fn step 43 0xdd pg 40 row 69 col 2
+fn step 44 0xdc pg 40 row 68 col 2
+fn step 45 0xd0 pg 40 row 68 col 2
+fn step 46 0xd1 pg 40 row 68 col 2
+fn step 47 0x4d pg 40 row 68 col 2
+fn step 48 0x4c pg 40 row 68 col 2
+fn step 49 0x11f pg 40 row 68 col 2
+fn step 50 0x11e pg 40 row 68 col 2
+fn step 51 0xdb pg 40 row 68 col 2
+fn step 52 0xda pg 40 row 68 col 2
+fn step 53 0x116 pg 40 row 68 col 2
+fn step 54 0x115 pg 40 row 68 col 2
+fn step 55 0x2b pg 40 row 68 col 2
+fn step 56 0x56 pg 40 row 67 col 2
+fn step 57 0xd9 pg 40 row 67 col 2
+fn step 58 0x124 pg 40 row 67 col 2
+fn step 59 0x40 pg 40 row 67 col 2
+fn step 60 0x24 pg 40 row 67 col 2
+fn step 61 0x61 pg 40 row 67 col 2
+fn step 62 0x128 pg 40 row 67 col 2
+fn step 63 0xe pg 40 row 66 col 2
+fn step 64 0x13 pg 40 row 66 col 2
+fn step 65 0xb7 pg 40 row 66 col 2
+fn step 66 0xd8 pg 40 row 66 col 2
+fn step 67 0x14 pg 40 row 66 col 2
+fn step 68 0x2 pg 40 row 66 col 2
+fn step 69 0xc pg 40 row 66 col 2
+fn step 70 0xd pg 40 row 66 col 2
+fn step 71 0x9 pg 40 row 65 col 2
+fn step 72 0x133 pg 40 row 65 col 2
+fn step 73 0x127 pg 40 row 65 col 2
+fn step 74 0x1 pg 40 row 65 col 2
+fn step 75 0x2a pg 40 row 65 col 2
+fn step 76 0x22 pg 40 row 65 col 2
+fn step 77 0xff pg 40 row 65 col 2
+fn step 78 0x130 pg 40 row 65 col 2
+fn target cursor {'pg': 40, 'row': 65, 'fn': 304, 'col': 2, 'raw': '28413001000000000000020000000000', 'bytes': [40, 65, 48, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0]}
+SHOT G5-fn-lumen-highlighted 57221
+Fn Q slot eeprom 0x130 live 0x130
+SHOT G5-fn-bound-standby 9499
+Lumen UI open {"magic": "0x49553553", "ver": 2, "open": 1, "pane": 1, "tab": 0, "row": 1, "page_count": 2, "hud_count": 1}
+SHOT G5-lumen-menu-open 8563
+No-SDLUT Lumen UI {"pane": 1, "tab": 0, "row": 1, "page_count": 2, "hud_count": 1, "subpage": 0}
+SHOT G7-nosdlut-lumen-shoot 10602
+No-SDLUT interaction {"lmod": {"magic": "0x5453444c", "ver": 3, "done": 1, "busy": 0, "calls": 1, "attempts": 1, "last_rc": 0, "last_rc_signed": 0, "flags": "0x1000000", "loaded_count": 1, "rollback_used": 0, "mod_tag": "0x454d554c", "load_size": 92968, "log": "ok", "consecutive_fail": 0, "last_mount_rc": 0, "active_drive": 0, "probe_rc": 0}, "ledger_strings": ["DKLG", "plugin ok", "plugin ok", "SDLUT.LMD", "FLSHFST.LMD", "SHUTTER.LMD", "SDCACHE.LMD"], "page_count": 2, "hud_count": 1, "row_before": 0, "row_after_down": 1, "row_after_up": 0, "frames_drawn": [8, 10, 12], "subpage": 0}
+close_lumen: tab
+SHOT G7-nosdlut-after-close 9499
+QEMU rc 0
+OUTPUT nand 55be4be485cb899425c04c7a834eaaec0c33982166137d545f0d4a5c0ca241fb unchanged True
+OUTPUT card 6873108e2f852c54dfdf0639ce8e19961b8c21e33092dd6558904386507d3c66 changed True
